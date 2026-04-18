@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>البشمهندس اسلام - المنصة التعليمية</title>
+    <meta name="description" content="منصة البشمهندس اسلام التعليمية - لتسجيل البيانات والخدمات التقنية.">
+
+    </title>
+
+    <meta name="google-site-verification" content="f0tMPaAzPpWaurNLjqD1VgV9ejpHEJA868NI1rM5a6o" />
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            background: linear-gradient(135deg, #7cea66, #694ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-box {
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            width: 300px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            outline: none;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #00f2fe;
+            color: black;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #e9a209;
+            transform: scale(1.05);
+        }
+
+        .welcome {
+            margin-top: 20px;
+            color: rgb(17, 0, 255);
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+        <h2>✨Welcome</h2>
+        <h2>اهلا بيك في عالم البرمجه👋</h2>
+
+
+
+
+
+<form action="/login" method="post">
+    <input type="text" id="name" name="name" placeholder="اكتب اسمك هنا">
+    <input type="text" id="address" name="address" placeholder="اكتب عنوانك هنا">
+    <input type="text" id="phone" name="phone" placeholder="اكتب رقمك هنا">
+    <button type="button" onclick="login()">Login</button>
+
+
+</form>
+
+
+
+    
+
+    
+
+        <div class="welcome" id="welcomeText"></div>
+    </div>
+    <script>
+function login() {
+    // 1. سحب البيانات من الخانات التلاتة
+    let nameValue = document.getElementById("name").value;
+    let addressValue = document.getElementById("address").value;
+    let phoneValue = document.getElementById("phone").value;
+
+    // التأكد إن الخانات مش فاضية
+    if (nameValue.trim() !== "" && addressValue.trim() !== "" && phoneValue.trim() !== "") {
+        
+        // 2. إرسال البيانات لـ SheetDB
+        fetch('https://sheetdb.io/api/v1/ulkejve4zszbg', {
+            method: 'POST',
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                data: [
+                    {
+                        'name': nameValue,
+                        'address': addressValue,
+                        'phone': phoneValue
+                    }
+                ]
+            })
+        })
+        .then(() => {
+            // أول ما البيانات تتبعت بنجاح، يحولك لـ index.html
+            window.location.href = "index.html";
+        })
+        .catch(err => {
+            console.error("Error:", err);
+            // لو حصل أي خطأ برضه هيدخله عشان ميعطلش المستخدم
+            window.location.href = "index.html";
+        });
+
+    } else {
+        document.getElementById("welcomeText").textContent = "من فضلك كمل كل البيانات الأول❌ ";
+    }
+}
+</script>
+
+
+
+</body>
+</html>
